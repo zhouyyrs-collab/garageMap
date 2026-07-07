@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Garage Map Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>车库地图 Demo（80 车位）</h1>
+        <p>点击任意车位查看照片与详细信息（移动端友好）</p>
+      </div>
+      <div class="legend" aria-label="图例">
+        <span><i class="dot available"></i> 可用</span>
+        <span><i class="dot occupied"></i> 已占用</span>
+        <span><i class="dot maintenance"></i> 维护中</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="map-panel">
+        <div class="map-toolbar">
+          <label for="statusFilter">筛选状态：</label>
+          <select id="statusFilter">
+            <option value="all">全部</option>
+            <option value="available">可用</option>
+            <option value="occupied">已占用</option>
+            <option value="maintenance">维护中</option>
+          </select>
+        </div>
+
+        <div class="garage-map-wrapper">
+          <div class="lane lane-horizontal top-lane"></div>
+          <div class="lane lane-horizontal mid-lane"></div>
+          <div class="lane lane-horizontal bottom-lane"></div>
+          <div class="garage-map" id="garageMap" aria-label="车位地图"></div>
+        </div>
+      </section>
+
+      <aside class="detail-panel" id="detailPanel" aria-live="polite">
+        <h2 id="stallTitle">请选择一个车位</h2>
+        <p class="meta" id="stallMeta">点击地图上的车位查看信息</p>
+        <p id="stallDesc">该 Demo 使用模拟数据，你可以替换为真实照片和描述。</p>
+
+        <div class="gallery" id="stallGallery"></div>
+
+        <dl class="info-grid">
+          <div>
+            <dt>尺寸</dt>
+            <dd id="stallSize">-</dd>
+          </div>
+          <div>
+            <dt>区域</dt>
+            <dd id="stallZone">-</dd>
+          </div>
+          <div>
+            <dt>最近更新</dt>
+            <dd id="stallUpdated">-</dd>
+          </div>
+          <div>
+            <dt>联系人</dt>
+            <dd id="stallContact">-</dd>
+          </div>
+        </dl>
+      </aside>
+    </main>
+
+    <template id="stallButtonTemplate">
+      <button type="button" class="stall-btn">
+        <span class="stall-id"></span>
+      </button>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
